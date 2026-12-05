@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseAsk, buildAskMessages, handle } from '../worker/worker.js';
+import { parseAsk, buildAskMessages, handle, toText, chunk, pick } from '../worker/worker.js';
 
 const P = [
   { text: 'At Deloitte he was a Consultant, then a Senior Consultant (Product Manager), from 2021 to 2025.', src: 'Path' },
@@ -13,7 +13,7 @@ const model = (text, fail = '') => async (url) => fail && url.includes(fail) ? n
 
 test('a sourced answer whose numbers come from its passages passes', () => {
   const r = parseAsk('{"found":true,"answer":"He was at Deloitte from 2021 to 2025.","sources":[1]}', P);
-  assert.deepEqual(r, { found: true, answer: 'He was at Deloitte from 2021 to 2025.', sources: [0] });
+  assert.deepEqual(r, { found: true, answer: 'He was at Deloitte from 2021 to 2025.', sources: [0], docs: [] });
 });
 test('a number that is not in a cited passage is refused', () => {
   assert.equal(parseAsk('{"found":true,"answer":"He was at Deloitte for 7 years.","sources":[1]}', P).reason, 'ungrounded');
@@ -46,4 +46,19 @@ test('bad requests are turned away', async () => {
   assert.equal((await handle(req({ question: '', passages: P }), env, model('{}'))).status, 400);
   assert.equal((await handle(req({ question: 'x'.repeat(301), passages: P }), env, model('{}'))).status, 400);
   assert.equal((await handle(req({ question: 'hi', passages: [] }), env, model('{}'))).status, 400);
+});
+
+test('case study pages become plain text the model can read', () => {
+  const t = toText('<style>x{}</style><h2>Model choice</h2><p>gpt-oss-120b on Groq &amp; rules &rarr; 17 of 18</p><script>bad()</script>');
+  assert.ok(t.includes('Model choice') && t.includes('gpt-oss-120b on Groq & rules → 17 of 18') && !t.includes('bad()'));
+});
+test('the library excerpt that fits the question is picked', () => {
+  const lib = [...chunk('CardRight names an unfamiliar store with gpt-oss-120b on Groq.', 'CardRight README', 'u1'), ...chunk('Umbra drafts rules from plain English.', 'Umbra README', 'u2')];
+  const got = pick(lib, 'Which model does CardRight use?');
+  assert.equal(got[0].title, 'CardRight README');
+});
+test('answers drawn from a document return that document as a source', () => {
+  const all = [...P, { text: 'CardRight names unfamiliar stores with gpt-oss-120b on Groq.', src: 'CardRight README', url: 'https://github.com/murtuzabuilds/cardright' }];
+  const r = parseAsk('{"found":true,"answer":"CardRight uses gpt-oss-120b on Groq to name unfamiliar stores.","sources":[3]}', all);
+  assert.equal(r.found, true); assert.deepEqual(r.docs, [{ title: 'CardRight README', url: 'https://github.com/murtuzabuilds/cardright' }]); assert.deepEqual(r.sources, []);
 });
