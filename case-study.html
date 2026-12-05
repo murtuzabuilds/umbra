@@ -141,7 +141,6 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
     <p>Umbra uses AI to govern AI. It shows a company every AI tool and agent its people use, catches sensitive data before it goes out, and turns the unapproved tools it finds into a list of where to invest in AI next.</p>
     <div class="btns"><a class="btn primary" href="index.html">Try the console</a><details class="dd up"><summary class="btn">Read the PRDs</summary><div class="dd-menu"><a href="prd-umbra.html">Umbra v1<small>Product PRD</small></a><a href="prd-approval.html">AI tool approval<small>Feature PRD</small></a><a href="prd-ecosystem.html">Governed agents<small>Ecosystem PRD &middot; Umbra and Outpost</small></a><hr><a href="documents.html">All documents<small>How they fit together</small></a></div></details><a class="btn" href="https://github.com/murtuzabuilds/umbra">Read the code</a></div>
   </div>
-  <div class="scroll">SCROLL</div>
 </header>
 
 <section id="snapshot"><div class="wrap">
@@ -157,7 +156,7 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
     <tr><td><b>Decisions</b></td><td>AI drafts rules and fixed rules enforce them. The agent gateway is deferred, and a model that makes the final call is never built.</td><td><a href="#roadmap">Backlog</a></td></tr>
     <tr><td><b>Evidence</b></td><td>On a 51-sentence test set I wrote, 46 drafts right against 28 for rules alone, 0 unsafe. The misses and failure cases are listed.</td><td><a href="#results">Test</a></td></tr>
     <tr><td><b>What is proven</b></td><td>Proven: it can be built, and the drafting works on my test set. Heard in five conversations: finding AI tools is only partly solved, and approval and audit evidence are a sharper pain. Still assumed: that security leads would pay for it.</td><td><a href="#people">Assumptions</a></td></tr>
-    <tr><td><b>Next step</b></td><td>A read-only log scan with one company, and the tool approval workflow, which discovery moved up the backlog. No users yet.</td><td><a href="documents.html">PRDs</a></td></tr>
+    <tr><td><b>Next step</b></td><td>A read-only log scan with one company, and the tool approval workflow, which discovery moved up the backlog.</td><td><a href="documents.html">PRDs</a></td></tr>
   </tbody></table>
 
 </div></section>
@@ -207,7 +206,7 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
   </tbody></table>
   <p class="src" style="margin-top:12px">Still unknown: how often this happens, whether it has a budget and an owner, and whether existing security and procurement tools already cover it. The next round adds two questions on money: what they spend on this today, in tools and staff time, and who approves that spend.</p>
   <h3 class="reveal" style="margin-top:48px;font-size:20px">What I am assuming, and how I would test it</h3>
-  <p class="big reveal" style="font-size:16px">Umbra is a personal project with no users yet. These are the bets it rests on, the test I would run first, and the result that would change the product.</p>
+  <p class="big reveal" style="font-size:16px">Umbra is a personal project. These are the bets it rests on, the test I would run first, and the result that would change the product.</p>
   <table class="reveal" style="margin-top:12px"><thead><tr><th>Assumption</th><th>How I would test it</th><th>What would change my mind</th></tr></thead><tbody>
     <tr><td><b>Security leads cannot see most of the AI their employees use.</b></td><td>Five interviews with security leads at regulated companies of 500 to 5,000 people. Ask each to list the AI tools in use, then compare with a read-only scan of their logs.</td><td>Their existing network tools already give them a complete list. Then discovery is not the wedge, and Umbra should lead with prompt guidance or agent control.</td></tr>
     <tr><td><b>Guidance in the moment works better than blocking.</b></td><td>A pilot with one team, coaching by default, tracking how often people override a suggestion.</td><td>People override most suggestions. Then the guidance is noise, and the rules need to be fewer and stricter.</td></tr>
@@ -257,7 +256,7 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
 <section id="product"><div class="wrap">
   <div class="label reveal">05 &nbsp;The product</div>
   <h2 class="reveal">A console for <em>the whole picture.</em></h2>
-  <p class="big reveal">Everything below works in the interactive demo (sample data), which runs on a tested engine (85 tests). The demo company is Kestrel Mutual, a made-up insurer with 2,400 staff and 30 days of generated activity.</p>
+  <p class="big reveal">All of this works in the interactive demo (sample data), which runs on a tested engine (85 tests). The demo company is Kestrel Mutual, a demo insurer with 2,400 staff and 30 days of generated activity.</p>
   <div>
     <div class="feature reveal"><div class="txt"><span class="tag">Overview</span><h3>How much of your AI use <em>you can actually see</em></h3><p>The Overview starts with the share of AI activity Umbra can see and classify. Next to it are the share of work on approved tools, how much sensitive data was contained, how many incidents are open, and a short weekly summary from Corona (AI assistant) with the most useful next steps. In the middle is Umbra at the centre: every AI tool at Kestrel Mutual on orbit, and each ring around a tool is a control that applies to it. Approved tools sit inside all six rings, unapproved ones further out, high-risk ones near the edge.</p></div><div class="shot"><img src="docs/totality.webp" alt="Umbra Overview with Umbra at the centre" loading="lazy"></div></div>
     <div class="feature reveal"><div class="txt"><span class="tag">AI map</span><h3>Every AI service <em>on one map</em></h3><p>Distance from the centre shows risk, size shows usage, and colour shows whether it is approved. Risk is computed from facts a buyer can verify: whether the vendor trains on inputs, how long it keeps them, which attestations it holds and where it processes data. Corona can also recognise AI services that are not in the catalog, just from the shape of the traffic.</p></div><div class="shot"><img src="docs/constellation.webp" alt="AI map of every service in use" loading="lazy"></div></div>
@@ -301,7 +300,7 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
 <section id="results"><div class="wrap">
   <div class="label reveal">07 &nbsp;Results on the demo company</div>
   <h2 class="reveal">These numbers are <em>calculated when the page loads.</em></h2>
-  <p class="big reveal">The engine behind the console runs here in your browser, so none of these figures are typed in by hand. <span class="ev ev-sim" title="Computed on a simulated company with sample data, not a customer result"><i></i>Simulation</span> <span class="live">computed from sample data on a fictional company</span></p>
+  <p class="big reveal">The engine behind the console runs here in your browser, so none of these figures are typed in by hand. <span class="ev ev-sim" title="Computed on a simulated company with sample data, not a customer result"><i></i>Simulation</span> <span class="live">computed from sample data</span></p>
   <table class="reveal" style="margin-top:24px"><thead><tr><th>Measure</th><th>Starting point</th><th>After one rule change</th><th>Why it matters</th></tr></thead><tbody id="results-body"><tr><td colspan="4" class="muted">Running the engine…</td></tr></tbody></table>
   <p class="src" style="margin-top:14px">The demo data is generated the same way every time, so the results can be reproduced. The "after" column switches on the confidential-files rule and has a person approve the one unowned agent, Agent 7f3, with an owner and limits, both of which you can do yourself in the console.</p>
   <div class="cols c4" style="margin-top:40px">
@@ -312,7 +311,7 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
   </div>
 
   <h3 class="reveal" style="margin-top:48px;font-size:20px">How I would judge a 90-day pilot</h3>
-  <p class="big reveal" style="font-size:16px"><b>The pilot's one goal:</b> make the approved tool the one people reach for first. The four measures below show whether it happened.</p>
+  <p class="big reveal" style="font-size:16px"><b>The pilot's one goal:</b> make the approved tool the one people reach for first.</p>
   <table class="reveal" style="margin-top:12px"><thead><tr><th>Metric</th><th>Role</th><th>Target</th><th>Why this number</th></tr></thead><tbody>
     <tr><td><b>Share of AI work on approved tools</b></td><td>North star</td><td>Up 20 points from the scan</td><td>It rises only when approved tools are good enough that people choose them.</td></tr>
     <tr><td><b>Exposures reaching a vendor, per 1,000 employees</b></td><td>Protection</td><td>Half the scan baseline</td><td>The risk the CISO is paying to reduce.</td></tr>
@@ -483,7 +482,7 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
   <h2 class="reveal">Umbra decides which AI gets in. <em>It does not run the work.</em></h2>
   <div class="cols c2">
     <div class="reveal"><p class="big" style="font-size:19px">Umbra is a governance product. Its user is the security or risk lead, its timescale is weeks and quarters, and what it looks at is every AI tool across the company and the content flowing into it. Once an agent is approved, with a named owner and a list of what it may touch, Umbra's part is done.</p></div>
-    <div class="reveal"><p class="big" style="font-size:19px">What happens next is a different job for a different person: someone has to run that agent day to day, give a yes or no on its risky actions and answer for its output. I built that as a separate product, <a href="https://murtuzabuilds.com/outpost/case-study.html">Outpost</a>. It takes exactly what Umbra hands over, an owner and a list of what the agent may touch, and nothing else. The two share a fictional company, Kestrel Mutual, and that single handoff.</p></div>
+    <div class="reveal"><p class="big" style="font-size:19px">What happens next is a different job for a different person: someone has to run that agent day to day, give a yes or no on its risky actions and answer for its output. I built that as a separate product, <a href="https://murtuzabuilds.com/outpost/case-study.html">Outpost</a>. It takes exactly what Umbra hands over, an owner and a list of what the agent may touch, and nothing else. The two share a demo company, Kestrel Mutual, and that single handoff.</p></div>
   </div>
   <p class="big reveal" style="font-size:19px;margin-top:28px">In the demo you can do both ends yourself. Umbra finds Agent 7f3, a Marketing agent with no owner that drafts emails to customers and also posts files to the web with confidential data in them. "Review Agent 7f3" offers two equal choices: pause it, or approve it with limits. Approving opens a panel where a person picks the owner and ticks its permissions, which become its badge in Outpost. Sending email and reading contacts start ticked; sending data outside the company starts unticked, with the reason shown. "Approve and send to Outpost" hands it over as Fern. Before deciding, the red-team drill on the Overview runs three hostile sample cases through the same rules as real traffic: the agent's post to an outside host is blocked by rule P-07, and the other two get through and show in red, each with the switched-off rule that would catch it.</p>
 </div></section>
@@ -493,7 +492,7 @@ details.dd.up .dd-menu{top:auto;bottom:calc(100% + 10px)}
   <div class="btns reveal" style="margin-top:34px"><a class="btn primary" href="index.html">Try the console</a><a class="btn" href="https://github.com/murtuzabuilds/umbra">Read the code</a></div>
 </div></section>
 
-<footer><div class="wrap"><div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap"><span>Umbra is a concept product I researched, designed and built. Kestrel Mutual and every vendor in the demo are made up, and all the data is generated.</span><span class="mono">Murtuza</span></div>
+<footer><div class="wrap"><div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap"><span>Umbra is a product I researched, designed and built. Kestrel Mutual, its vendors and its data are sample data.</span><span class="mono">Murtuza</span></div>
 <p class="src" style="margin-top:14px">Sources: <a href="https://www.cio.com/article/4124760/roughly-half-of-employees-are-using-unsanctioned-ai-tools-and-enterprise-leaders-are-major-culprits.html">CIO on the BlackFog shadow AI survey (Jan 2026)</a> · <a href="https://cyberscoop.com/check-point-lakera-acquistion-ai-security/">CyberScoop on Check Point and Lakera</a> · <a href="https://devidevs.com/blog/2026-03-19-ai-security-acquisition-wave">DeviDevs on the AI security acquisition wave</a> · <a href="https://www.joneswalker.com/en/insights/blogs/ai-law-blog/yes-august-2-still-matters-the-eu-approved-a-high-risk-ai-delay-but-most-trans.html?id=102nbon">Jones Walker on the EU AI Act omnibus timeline</a></p></div></footer>
 
 <script src="brand/eclipse.js"></script>

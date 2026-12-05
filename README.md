@@ -6,7 +6,7 @@
 
 ![Umbra overview screen](docs/totality.webp)
 
-Umbra is a concept product I designed and built. It governs every AI tool and model a company uses: what is allowed, what data reaches it, and which agents get in. AI drafts rules; fixed rules and people decide. It also turns the unapproved tools it finds into a ranked list of where to invest in approved AI next.
+Umbra is a product I designed and built. It governs every AI tool and model a company uses: what is allowed, what data reaches it, and which agents get in. AI drafts rules; fixed rules and people decide. It also turns the unapproved tools it finds into a ranked list of where to invest in approved AI next.
 
 ## Why I built it
 
@@ -82,7 +82,7 @@ Umbra is a governance product. It decides which AI gets into the company and wha
 | Looks at | Every AI tool across the company, and the content flowing into it | One crew, one action at a time. It never reads the content |
 | Timescale | Weeks and quarters | Seconds and minutes |
 
-They meet at one handoff: an approved agent with a named owner and a list of what it may touch. Both demos use the same fictional insurer, Kestrel Mutual.
+They meet at one handoff: an approved agent with a named owner and a list of what it may touch. Both demos use the same demo insurer, Kestrel Mutual.
 
 ## The code
 
@@ -98,7 +98,7 @@ Plain JavaScript with no dependencies. The engine lives in `src/` and everything
 | `writer.js` | Corona's writing: asks the model for incident summaries and the weekly brief, and rejects any number that is not in the facts |
 | `drafter.js` | Rule drafting in the browser: asks the model through `worker/`, falls back to the rules-based parser |
 | `models.js` | The Models screen: which models agents may run on, which agents depend on each, and pausing a model |
-| `org.js` | Kestrel Mutual, the made-up insurer: staff, teams, approved tools and the agent owners |
+| `org.js` | Kestrel Mutual, the demo insurer: staff, teams, approved tools and the agent owners |
 | `timeline.js` | The month replayed day by day for "Play the month", and the one definition of contained |
 | `status.js` | The status words and colours used on every surface |
 | `drill.js` | Red-team drill cases, run through the real engine, and the switched-off rule that would catch a gap |
@@ -128,4 +128,4 @@ Colors are Void `#05060A`, Corona `#F5E6C8`, Flare `#FFB347`, Plasma `#8B7CFF` a
 
 ---
 
-Built by [Murtuza](https://github.com/murtuzabuilds). Kestrel Mutual and all vendors in the demo are made up, and the data is generated. The framework mappings are for illustration. MIT licensed.
+Built by [Murtuza](https://github.com/murtuzabuilds). Kestrel Mutual, its vendors and its data are sample data. The framework mappings are for illustration. MIT licensed.
