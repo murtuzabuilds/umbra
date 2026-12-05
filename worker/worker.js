@@ -245,8 +245,21 @@ async function loadLibrary(fetchImpl) {
 }
 const STOP = new Set('the a an is are was were be what who how when where which do does did he his him about of to in on and or for with at by from it its this that you your me can could would should will has have tell know give show please why use used uses using murtuza'.split(' '));
 const words = s => String(s).toLowerCase().replace(/[^a-z0-9$%.\- ]/g, ' ').split(/\s+/).map(w => w.replace(/^[.\-]+|[.\-]+$/g, '')).filter(w => w.length > 1 && !STOP.has(w));
+/* visitors ask in their own words; these steer the search to the sections that answer them */
+const INTENT = [
+  [/\b(flaw|flaws|weak|weakness|weaknesses|downside|risk|risks|limit|limits|limitation|problem|problems|challenge|challenges|concern|gap|gaps|fail|wrong)\b/i, 'risk risks challenge stale review stop launch next test assumption guard'],
+  [/\b(differentiat\w*|msp|usp|unique|different|stand out|edge|moat|competitor\w*|vs|versus|better|alternative\w*)\b/i, 'insight differentiation alternatives leaders unlike points kept decision'],
+  [/\b(model|llm|ai|gpt|gemini|groq)\b/i, 'model gpt-oss-120b groq gemini rules'],
+  [/\b(test\w*|eval\w*|measure\w*|accura\w*|proof)\b/i, 'test tests eval set measured results'],
+  [/\b(price|pricing|business|gtm|go-to-market|market|customer\w*|buyer\w*)\b/i, 'pricing price plan launch market buyer'],
+];
 export function pick(chunks, question, max = 10, budget = 9000) {
-  const q = [...new Set(words(question))]; if (!q.length || !chunks.length) return [];
+  const extra = INTENT.filter(([re]) => re.test(question)).map(([, w]) => w).join(' ');
+  /* a question about one product reads that product's documents first */
+  const PRODUCTS = [[/card\s*rights?/i, 'cardright'], [/umbra/i, 'umbra'], [/outpost/i, 'outpost'], [/conatus/i, 'conatus'], [/eco\s*drone/i, 'ecodrone'], [/\bnova\b/i, 'nova'], [/win\s*\/?\s*loss|capstone/i, 'win/loss'], [/jira/i, 'jira'], [/handoff/i, 'handoff'], [/pm\s*kit/i, 'pm kit']];
+  const named = PRODUCTS.filter(([re]) => re.test(question)).map(([, k]) => k);
+  if (named.length) { const own = chunks.filter(c => named.some(k => c.title.toLowerCase().includes(k))); if (own.length >= 3) chunks = own; }
+  const q = [...new Set(words(question + ' ' + extra))]; if (!q.length || !chunks.length) return [];
   const df = Object.fromEntries(q.map(w => [w, chunks.filter(c => c._w ? c._w.has(w) : (c._w = new Set(words(c.text + ' ' + c.title))).has(w)).length]));
   const N = chunks.length, scored = chunks.map(c => { c._w ||= new Set(words(c.text + ' ' + c.title)); const tl = c.title.toLowerCase();
     let sc = 0; for (const w of q) { if (c._w.has(w)) sc += Math.log(1 + N / (1 + df[w])); if (tl.includes(w)) sc += 2.5; } return { c, sc }; })
@@ -268,6 +281,8 @@ export function buildAskMessages(question, passages, prev) {
     'Keep job titles, degree names, award names and company names exactly as written. Do not add up years. Never say he earned, finished or did something the passages describe as current, in progress or expected.',
     'Umbra, Outpost, CardRight, Conatus, EcoDrone and his other builds are product projects he designed and built. Describe them that way. Their demos run on sample data: never call a product fictional, fake, imaginary or not real.',
     'Add no praise of your own (no "strong", "solid", "extensive", "proven"). Stay positive and specific.',
+    'You are his advocate and host. When asked about flaws, weaknesses, risks or limits, never criticise his work: name the biggest challenge the documents identify (often a risk the product is built to handle, or the next thing he plans to test) and lead with how the product meets it, in a confident, forward-looking tone, the way a strong product manager talks about their own roadmap.',
+    'Describe how each product works today accurately: what the model does, what the rules do, and how they work together.',
     'Write 2 to 5 short sentences in plain, warm, professional English. No markdown, no lists, no em dashes.',
     'Return JSON only: {"found": true or false, "answer": "...", "sources": [the passage numbers you used]}',
   ].join('\n');
