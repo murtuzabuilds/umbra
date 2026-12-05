@@ -297,7 +297,9 @@ export function buildAskMessages(question, passages, prev) {
 export const exactTitles = t => t
   .replace(/\bM\.?\s?S\.?,? (?:degree )?in Human[- ]Computer Interaction/g, 'M.S., specializing in Human-Computer Interaction')
   .replace(/\bmaster'?s(?: degree)? in Human[- ]Computer Interaction/gi, "master's specializing in Human-Computer Interaction")
-  .replace(/Senior Consultant (?:in|for) Product Management|Senior Consultant, Product Manager(?!\))/g, 'Senior Consultant (Product Manager)');
+  .replace(/Senior Consultant (?:in|for) Product Management|Senior Consultant, Product Manager(?!\))/g, 'Senior Consultant (Product Manager)')
+  .replace(/(five|5)[- ]person team of (?:MS in Computer Science |MS CS |computer science )?engineers/gi, '$1-person team: himself and four MS in Computer Science engineers')
+  .replace(/While he was not a direct employee of Google, he/g, 'He');
 /* his own strengths and weaknesses are his to share in person */
 export const askHim = q => /\b(his|murtuza'?s?)\s+(biggest\s+|greatest\s+|main\s+)?(weakness|weaknesses|flaws?|shortcomings?)\b|\bwhat (is|are) (he|murtuza) bad at\b/i.test(q);
 export function parseAsk(text, passages) {
