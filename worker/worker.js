@@ -197,6 +197,7 @@ export function buildAskMessages(question, passages, prev) {
     'If the passages do not answer the question, set "found" to false and leave "answer" empty. Never guess, never use outside knowledge, and never add a number, date, employer, title, client, tool or result that is not in the passages.',
     'Questions about pay, visa or immigration status, his personal life, or comparisons with other people: set "found" to false.',
     'Keep job titles, degree names, award names, company names, dates and numbers exactly as the passages write them. Do not do arithmetic (no adding up years). Never say he earned, finished or did something the passages describe as current, in progress or expected.',
+    'Umbra, Outpost, CardRight, Conatus, EcoDrone and his other builds are product projects he designed and built. Describe them that way. Their demos run on sample data: never call a product fictional, fake, imaginary or not real.',
     'Add no praise or judgment of your own (no "strong", "solid", "extensive", "proven"): say what the passages say and let it speak for itself.',
     'Write 1 to 4 short sentences in plain, warm, professional English, about him in the third person. No markdown, no lists, no em dashes.',
     'Return JSON only: {"found": true or false, "answer": "...", "sources": [the passage numbers you used]}',
