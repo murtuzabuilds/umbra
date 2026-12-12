@@ -299,7 +299,8 @@ export const exactTitles = t => t
   .replace(/\bmaster'?s(?: degree)? in Human[- ]Computer Interaction/gi, "master's specializing in Human-Computer Interaction")
   .replace(/Senior Consultant (?:in|for) Product Management|Senior Consultant, Product Manager(?!\))/g, 'Senior Consultant (Product Manager)')
   .replace(/(five|5)[- ]person team of (?:MS in Computer Science |MS CS |computer science )?engineers/gi, '$1-person team: himself and four MS in Computer Science engineers')
-  .replace(/While he was not a direct employee of Google, he/g, 'He');
+  .replace(/While he was not a direct employee of Google, he/g, 'He')
+  .replace(/(?<!nearly )\b(five|5) years (at|with) Deloitte/g, 'nearly five years $2 Deloitte');
 /* his own strengths and weaknesses are his to share in person */
 export const askHim = q => /\b(his|murtuza'?s?)\s+(biggest\s+|greatest\s+|main\s+)?(weakness|weaknesses|flaws?|shortcomings?)\b|\bwhat (is|are) (he|murtuza) bad at\b/i.test(q);
 export function parseAsk(text, passages) {
@@ -379,7 +380,7 @@ const json = (body, status, headers) => new Response(JSON.stringify(body), { sta
 
 /** Settings pasted into a dashboard can carry stray spaces, line breaks or invisible characters. */
 export const clean = v => typeof v === 'string' ? v.replace(/[\u200B-\u200D\uFEFF]/g, '').trim() : v;
-export async function handle(request, rawEnv, fetchImpl = fetch) {
+export async function handle(request, rawEnv, fetchImpl = fetch, ctx) {
   const env = Object.fromEntries(Object.entries(rawEnv || {}).map(([k, v]) => [k, clean(v)]));
   const url = new URL(request.url), origin = request.headers.get('origin') || '', h = cors(env, origin);
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
@@ -444,7 +445,9 @@ export async function handle(request, rawEnv, fetchImpl = fetch) {
       .filter(x => x.text);
     if (!question || question.length > 300 || !passages.length) return json({ error: 'Send a question of up to 300 characters and up to 8 passages.' }, 400, h);
     if (askHim(question)) return json({ found: false, ask: 'him' }, 200, h);
-    const lib = pick(await loadLibrary(fetchImpl).catch(() => []), `${question} ${prev}`);
+    // the first visitor after a quiet spell shouldn't wait for the whole library: answer from what is ready, keep loading in the background
+    const libP = loadLibrary(fetchImpl).catch(() => []); if (ctx && ctx.waitUntil) ctx.waitUntil(libP);
+    const lib = pick(await Promise.race([libP, new Promise(r => setTimeout(() => r(shelf || []), 2500))]), `${question} ${prev}`);
     if (/\b(you|your|yourself|mojo|this (site|website|chat|bot|assistant)|real|legit|technical|hire|build|built|code)\b/i.test(question)) lib.unshift(SELF);
     const all = [...passages, ...lib.map(c => ({ text: c.text, src: c.title, url: c.url }))];
     // Gemini Flash-Lite first: fast, with the most room per minute for long prompts; Groq steps in if it is busy
@@ -474,4 +477,4 @@ export async function handle(request, rawEnv, fetchImpl = fetch) {
   }
 }
 
-export default { fetch: (request, env) => handle(request, env) };
+export default { fetch: (request, env, ctx) => handle(request, env, fetch, ctx) };
