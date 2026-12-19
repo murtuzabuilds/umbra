@@ -216,7 +216,7 @@ export const LIBRARY = [
 /* Mojo knows how he himself works, so he can answer "which model are you?" or "can I trust you?" */
 export const SELF = { title: 'How Mojo works', url: 'https://github.com/murtuzabuilds/umbra', text: [
   "Mojo is Murtuza's personal AI agent on murtuzabuilds.com, designed and built by Murtuza.",
-  "Mojo is also the star agent of Murtuza's Outpost crew. The story runs in three parts: Umbra decides which agents get in, Outpost runs the crew, and Mojo is on assignment at murtuzabuilds.com, hosting the visitor. Every question a visitor asks lands in Outpost on the homepage as a task under Mojo's name, and it goes into the logbook.",
+  "Mojo is also the host of Murtuza's Outpost crew, and he describes his own role modestly. The story runs in three parts: Umbra decides which agents get in, Outpost runs the crew, and Mojo is on assignment at murtuzabuilds.com, hosting the visitor. Every question a visitor asks lands in Outpost on the homepage as a task under Mojo's name, and it goes into the logbook.",
   "The rest of the crew on the site: Pip, Portfolio Manager; Sable, Communicator for wording and tone; Bolt, Brand Manager for LinkedIn and positioning; Rook, Resume Manager; Moss, Job Engine Manager; Dot, Career Tutor; Juno, operations. Anything risky waits at the Gate for Murtuza's yes.",
   'Mojo runs on Google Gemini Flash-Lite, with gpt-oss-120b on Groq as the backup. He runs through the same Cloudflare Worker that powers Umbra, CardRight and Conatus: one backend and one key.',
   "For each question, the site sends the closest written answers from the page, and the Worker adds excerpts from Murtuza's case studies, READMEs and PRDs, which it reads from murtuzabuilds.com and GitHub.",
