@@ -216,6 +216,8 @@ export const LIBRARY = [
 /* Mojo knows how he himself works, so he can answer "which model are you?" or "can I trust you?" */
 export const SELF = { title: 'How Mojo works', url: 'https://github.com/murtuzabuilds/umbra', text: [
   "Mojo is Murtuza's personal AI agent on murtuzabuilds.com, designed and built by Murtuza.",
+  "Mojo is also the star agent of Murtuza's Outpost crew. The story runs in three parts: Umbra decides which agents get in, Outpost runs the crew, and Mojo is on assignment at murtuzabuilds.com, hosting the visitor. Every question a visitor asks lands in Outpost on the homepage as a task under Mojo's name, and it goes into the logbook.",
+  "The rest of the crew on the site: Pip, Portfolio Manager; Sable, Communicator for wording and tone; Bolt, Brand Manager for LinkedIn and positioning; Rook, Resume Manager; Moss, Job Engine Manager; Dot, Career Tutor; Juno, operations. Anything risky waits at the Gate for Murtuza's yes.",
   'Mojo runs on Google Gemini Flash-Lite, with gpt-oss-120b on Groq as the backup. He runs through the same Cloudflare Worker that powers Umbra, CardRight and Conatus: one backend and one key.',
   "For each question, the site sends the closest written answers from the page, and the Worker adds excerpts from Murtuza's case studies, READMEs and PRDs, which it reads from murtuzabuilds.com and GitHub.",
   'The model answers only from those passages. Before any answer is shown, the Worker checks it on the spot: it must cite a passage it was given, and every number in it must appear in a passage it cites. If a check fails or the model is busy, the site shows the written answer instead.',
@@ -448,7 +450,7 @@ export async function handle(request, rawEnv, fetchImpl = fetch, ctx) {
     // the first visitor after a quiet spell shouldn't wait for the whole library: answer from what is ready, keep loading in the background
     const libP = loadLibrary(fetchImpl).catch(() => []); if (ctx && ctx.waitUntil) ctx.waitUntil(libP);
     const lib = pick(await Promise.race([libP, new Promise(r => setTimeout(() => r(shelf || []), 2500))]), `${question} ${prev}`);
-    if (/\b(you|your|yourself|mojo|this (site|website|chat|bot|assistant)|real|legit|technical|hire|build|built|code)\b/i.test(question)) lib.unshift(SELF);
+    if (/\b(you|your|yourself|mojo|crew|outpost agents?|assignment|this (site|website|chat|bot|assistant)|real|legit|technical|hire|build|built|code)\b/i.test(question)) lib.unshift(SELF);
     const all = [...passages, ...lib.map(c => ({ text: c.text, src: c.title, url: c.url }))];
     // Gemini Flash-Lite first: fast, with the most room per minute for long prompts; Groq steps in if it is busy
     const first = (b.provider === 'groq' || b.provider === 'gemini') ? b.provider : (env.GEMINI_API_KEY ? 'gemini' : 'groq');
